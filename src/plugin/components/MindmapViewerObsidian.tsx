@@ -126,6 +126,7 @@ export default function MindmapViewerObsidian({ snapshot, height = '400px' }: Pr
   return (
     <div
       ref={containerRef}
+      className="quran-life-tldraw"
       data-mindmap-swipe-guard="true"
       style={{ height, border: '1px solid var(--background-modifier-border)', borderRadius: 8, overflow: 'hidden', background: 'var(--background-secondary)', position: 'relative', overscrollBehavior: 'none' }}
     >

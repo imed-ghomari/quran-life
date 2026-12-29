@@ -1,6 +1,7 @@
 import esbuild from "esbuild";
 import process from "process";
 import { scriptElementGuard } from "./scripts/esbuild-script-element-guard.mjs";
+import { scopeTldrawCss } from "./scripts/scope-tldraw-css.mjs";
 
 // Manual built-in module list instead of 'builtin-modules' (deprecated package).
 // Updated 2024-02-01.
@@ -108,12 +109,22 @@ import path from "path";
 // styles.css is generated: our own CSS (plugin-styles.css, committed) plus the
 // tldraw stylesheet. Obsidian loads styles.css for us, so the plugin must never
 // inject <style> elements at runtime.
+//
+// The tldraw part is scoped under .quran-life-tldraw (the wrapper class on
+// our mindmap editor/viewer roots): the pinned tldraw 3.x stylesheet is
+// global (.tl-container, .tlui-toolbar, ...), and newer tldraw versions —
+// e.g. the official tldraw Obsidian plugin — reuse those class names with
+// different layouts. Unscoped, our rules leak into every other tldraw
+// surface in the vault; scoped, they only style our own mindmaps.
 function writeStyles() {
   try {
     const parts = [fs.readFileSync(path.join("plugin-styles.css"), "utf-8")];
     const tldrawCssPath = path.join("node_modules", "tldraw", "tldraw.css");
     if (fs.existsSync(tldrawCssPath)) {
-      parts.push("\n/* tldraw */\n" + fs.readFileSync(tldrawCssPath, "utf-8"));
+      parts.push(
+        "\n/* tldraw (scoped to .quran-life-tldraw — see scope-tldraw-css.mjs) */\n" +
+          scopeTldrawCss(fs.readFileSync(tldrawCssPath, "utf-8"))
+      );
     }
     fs.writeFileSync("styles.css", parts.join("\n"));
     console.log("✓ styles.css written from plugin-styles.css + tldraw.css");

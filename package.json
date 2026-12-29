@@ -27,6 +27,7 @@
     "@types/sql.js": "^1.4.11",
     "esbuild": "^0.23.1",
     "obsidian": "latest",
+    "postcss": "^8.4.49",
     "typescript": "^5.5.4"
   }
 }

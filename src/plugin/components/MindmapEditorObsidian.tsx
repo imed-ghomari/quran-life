@@ -1276,7 +1276,7 @@ function MindmapEditorContent({
                 </div>
             </div>
 
-            <div className="tldraw-container" style={{
+            <div className="tldraw-container quran-life-tldraw" style={{
                 position: 'relative',
                 flex: 1,
                 minHeight: 0,
